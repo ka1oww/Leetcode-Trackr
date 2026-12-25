@@ -1,6 +1,8 @@
 # Leetcode-Trackr
 
-A daily job that logs my solved LeetCode problems into Notion and schedules each one for spaced-repetition review.
+Logs my solved LeetCode problems into Notion and schedules each one for spaced-repetition review.
+
+**The daily schedule in this repo is switched off** (since 26 December 2026). You can run it by hand, or turn the schedule on in your own copy.
 
 ## What it looks like
 
@@ -18,11 +20,11 @@ The page body holds an auto-generated approach summary and the submitted code:
 
 Technical interviews are heavily DSA-based, so revising DSA well matters, and re-solving every problem from scratch is too slow. This logs each solved problem into a Notion tracker with a record of how I approached it: my first intuition when I saw the problem, why that intuition was wrong, the correct method, and the optimisations I made. It then schedules each problem for spaced-repetition review, so the ones I am about to forget come back first.
 
-It runs itself on **GitHub Actions**, needs only a LeetCode username to start, and can optionally use **Claude or an OpenAI model** to draft the approach summary for each solution with your own API key.
+It can run itself on **GitHub Actions**, needs only a LeetCode username to start, and can optionally use **Claude or an OpenAI model** to draft the approach summary for each solution with your own API key.
 
 ## What it does
 
-- **Runs daily, unattended.** A GitHub Actions cron pulls the latest accepted submissions. No server to host.
+- **Can run daily, unattended.** With the schedule on, a GitHub Actions cron pulls the latest accepted submissions. No server to host.
 - **Schedules revision.** Each problem gets a `Next Review` date (Leitner intervals). Filter a Notion view to "due today" and that view is the day's revision queue.
 - **Reschedules from your rating.** After you revise a due problem, set its `Confidence` on the row (Again, Hard, Good or Easy). The next sync pushes `Next Review` out by the matching Leitner interval and clears the rating, so each rating reschedules exactly once.
 - **Summarises the approach (optional).** Bring your own Anthropic or OpenAI API key and Claude or an OpenAI model writes two or three sentences on the method and complexity for each problem. Anthropic is preferred when both keys are set. Without a key no summary is written automatically: the entry is still created and you write the approach yourself in the `My notes` section.
@@ -32,7 +34,7 @@ It runs itself on **GitHub Actions**, needs only a LeetCode username to start, a
 ## How it works
 
 ```
-GitHub Actions (cron, daily)
+GitHub Actions (cron, daily) or python main.py
       |
       |-- leetcode.py     pull recent accepted submissions + problem metadata (GraphQL)
       |-- enrich.py       optional: Claude or OpenAI summarises the approach
